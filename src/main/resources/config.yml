@@ -1,0 +1,140 @@
+# ============================================================
+#   FernandO Moments  -  Sunucunun Canli Hafizasi
+#   Yapimci: FernandO
+#   Her sunucuda, her modda calisan evrensel an kutlama plugini
+# ============================================================
+#
+#   Bu plugin sunucudaki onemli ANLARI otomatik yakalar,
+#   guzel efektlerle kutlar ve oyuncularin hatirlamasini saglar.
+#
+#   OZELLIKLER:
+#   - Otomatik an yakalama (ilk giris, ilk elmas, level, kill serisi...)
+#   - Kisisel zaman cizelgesi (journal) GUI
+#   - Yil donumu motoru ("1 yil once bugun..." kutlamalari)
+#   - Zaman Kapsulu (gelecege mesaj/eşya gonder)
+#   - Liderlik tablosu (en cok ani olan oyuncular)
+#   - Baslik, action bar, havai fisek, ses efektleri
+# ============================================================
+
+# Genel ayarlar
+settings:
+  # Veri kayit klasoru
+  storage:
+    # Otomatik kayit araligi (saniye)
+    auto-save-interval: 300
+  # Anonslar icin prefix
+  prefix: "&8[&dMoments&8] &7"
+  # Konsola detayli log yaz
+  debug: false
+  # Zaman dilimi (yil donumu hesaplamalari icin)
+  timezone: "Europe/Istanbul"
+
+# ------------------------------------------------------------
+# KUTLAMA EFEKTLERI
+# Her moment kendi efektlerini moments.yml icinde tanimlayabilir.
+# Buradakiler varsayilan/ornek efekt ayarlaridir.
+# ------------------------------------------------------------
+effects:
+  title:
+    enabled: true
+    fade-in: 10
+    stay: 40
+    fade-out: 10
+  action-bar:
+    enabled: true
+    # Action bar'da kac saniye kalsin
+    duration: 5
+  firework:
+    enabled: true
+    # Havai fisek gucu (1-3)
+    power: 2
+    # Kac adet fisek atilsin
+    count: 1
+  sound:
+    enabled: true
+    # Varsayilan ses (moment bazinda degistirilebilir)
+    default: "ENTITY_PLAYER_LEVELUP"
+    volume: 1.0
+    pitch: 1.0
+  broadcast:
+    enabled: true
+    # Sadece ayni dunyadakiler mi duysun
+    world-only: false
+
+# ------------------------------------------------------------
+# YIL DONUMU MOTORU
+# Gecmisteki anlarin yil donumlerini otomatik kutlar.
+# ------------------------------------------------------------
+anniversary:
+  enabled: true
+  # Kac dakikada bir kontrol etsin
+  check-interval-minutes: 60
+  # Hangi saatte gunluk ozet yayinlasin (24h format, sunucu saati)
+  daily-broadcast-hour: 12
+  # Kac yil onceki anlar kutlansin (orn: 1 = en az 1 yil oncekiler)
+  min-years: 1
+  # Maksimum kac yil geriye gidilsin
+  max-years: 10
+
+# ------------------------------------------------------------
+# ZAMAN KAPSULU
+# Oyuncular gelecege mesaj/eşya gonderebilir.
+# ------------------------------------------------------------
+capsule:
+  enabled: true
+  # Bir oyuncu ayni anda kac kapsule sahip olabilir
+  max-per-player: 3
+  # Minimum bekleme suresi (saat)
+  min-hours: 1
+  # Maksimum bekleme suresi (gun)
+  max-days: 365
+  # Kapsul acilirken fisek atilsin mi
+  firework-on-open: true
+  # Kapsul icine esya konulabilsin mi
+  allow-items: true
+  # Kapsul basina maksimum esya sayisi
+  max-items: 27
+
+# ------------------------------------------------------------
+# LIDERLIK TABLOSU
+# ------------------------------------------------------------
+leaderboard:
+  enabled: true
+  # Kac oyuncu listelensin
+  size: 10
+  # Kac dakikada bir yenilensin
+  refresh-minutes: 5
+
+# ------------------------------------------------------------
+# MOMENT KATEGORILERI (hangi turler aktif olsun)
+# Detayli moment tanimlari moments.yml dosyasindadir.
+# ------------------------------------------------------------
+moment-types:
+  first-join: true          # Ilk kez sunucuya giris
+  join-milestone: true      # Belirli giris sayisi (10., 100. giris)
+  playtime-milestone: true  # Oynama suresi (1 saat, 1 gun...)
+  level-milestone: true     # XP seviye atlama
+  first-kill: true          # Ilk oyuncu oldurme
+  kill-streak: true         # Kill serisi
+  first-death: true         # Ilk olum
+  first-diamond: true       # Ilk elmas kazma
+  first-netherite: true     # Ilk netherite
+  item-milestone: true      # Belirli esyayi elde etme
+  advancement: true         # Advancement tamamlama
+  vote-milestone: true      # Oy verme (baska pluginle entegre)
+  custom: true              # Ozel/tetiklenen anlar
+
+# ------------------------------------------------------------
+# OYNAMA SURESI TAKIBI
+# ------------------------------------------------------------
+playtime:
+  # Kac saniyede bir oynama suresini kaydet
+  track-interval: 60
+  # Oynama suresi kilometre taslari (saniye cinsinden)
+  # 3600 = 1 saat, 86400 = 1 gun, 604800 = 1 hafta
+  milestones:
+    - 3600
+    - 36000
+    - 86400
+    - 259200
+    - 604800

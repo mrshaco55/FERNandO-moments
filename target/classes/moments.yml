@@ -1,0 +1,211 @@
+# ============================================================
+#   FernandO Moments - Moment Tanimlari
+#   Her moment: tetikleyici, mesaj, efekt ve odul icerir.
+#
+#   Kullanilabilir placeholder'lar:
+#   {player}  -> oyuncu adi
+#   {value}   -> an'a ait deger (seviye, sayi, sure...)
+#   {date}    -> an'in tarihi
+#   {server}  -> sunucu adi
+#
+#   sound alanina Minecraft ses adi yazabilirsin:
+#   https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html
+# ============================================================
+
+moments:
+
+  # ----------------------------------------------------------
+  # ILK GIRIS - bir oyuncu sunucuya ilk kez katildiginda
+  # ----------------------------------------------------------
+  first-join:
+    enabled: true
+    display: "&dIlk Adim"
+    description: "Sunucuya ilk kez adim attin!"
+    broadcast: "&d&lILK ADIM &8» &e{player} &7sunucuya ilk kez katildi! Hos geldin! &d✦"
+    title: "&d&lHOS GELDIN!"
+    subtitle: "&7Hikayen bugün başlıyor &d✦"
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
+    firework: true
+    icon: "GRASS_BLOCK"
+    rewards:
+      commands: []
+      items: []
+
+  # ----------------------------------------------------------
+  # GIRIS SAYISI KILOMETRE TASLARI
+  # ----------------------------------------------------------
+  join-milestone:
+    enabled: true
+    # kacinci giriste kutlansin
+    thresholds: [10, 25, 50, 100, 250, 500, 1000]
+    display: "&eSadik Dost &7({value}. giris)"
+    description: "{value}. kez sunucuya girdin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &7sunucuya &e{value}. &7kez girdi! &d✦"
+    title: "&e&l{value}. GIRIS!"
+    subtitle: "&7Bu sunucu senin evin &d✦"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    firework: true
+    icon: "OAK_DOOR"
+
+  # ----------------------------------------------------------
+  # OYNAMA SURESI KILOMETRE TASLARI (config.yml'deki sureler)
+  # ----------------------------------------------------------
+  playtime-milestone:
+    enabled: true
+    display: "&bZaman Gezgini &7({value})"
+    description: "Toplam {value} oynadin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &7toplam &b{value} &7oynadi! &d✦"
+    title: "&b&lZAMAN GEZGINI"
+    subtitle: "&b{value} &7boyunca buradaydin &d✦"
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    firework: false
+    icon: "CLOCK"
+
+  # ----------------------------------------------------------
+  # XP SEVIYE KILOMETRE TASLARI
+  # ----------------------------------------------------------
+  level-milestone:
+    enabled: true
+    thresholds: [10, 20, 30, 50, 75, 100, 150, 200]
+    display: "&aSeviye Ustasi &7(Lvl {value})"
+    description: "{value}. seviyeye ulastin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &a{value}. &7seviyeye ulasti! &d✦"
+    title: "&a&lSEVIYE {value}!"
+    subtitle: "&7Gucun artiyor &d✦"
+    sound: "ENTITY_PLAYER_LEVELUP"
+    firework: true
+    icon: "EXPERIENCE_BOTTLE"
+
+  # ----------------------------------------------------------
+  # ILK KILL
+  # ----------------------------------------------------------
+  first-kill:
+    enabled: true
+    display: "&cIlk Kan"
+    description: "Ilk oyuncunu alt ettin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &7ilk oyuncusunu alt etti! &c⚔"
+    title: "&c&lILK KAN!"
+    subtitle: "&7Ilk zaferin &c⚔"
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+    firework: true
+    icon: "DIAMOND_SWORD"
+
+  # ----------------------------------------------------------
+  # KILL SERISI (oldurulmeden arka arkaya kill)
+  # ----------------------------------------------------------
+  kill-streak:
+    enabled: true
+    thresholds: [3, 5, 10, 15, 20]
+    display: "&4Oldurucu Seri &7(x{value})"
+    description: "{value} kill serisi yaptin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &4{value} &7kill serisi yapiyor! &c⚔"
+    title: "&4&l{value} KILL SERISI!"
+    subtitle: "&7Durdurulamazin &c⚔"
+    sound: "ENTITY_WITHER_SPAWN"
+    firework: true
+    icon: "NETHERITE_SWORD"
+
+  # ----------------------------------------------------------
+  # ILK OLUM
+  # ----------------------------------------------------------
+  first-death:
+    enabled: true
+    display: "&8Ilk Dusus"
+    description: "Ilk kez hayata veda ettin."
+    broadcast: "&d&lMOMENT &8» &e{player} &7ilk olumunu yasadi. &8✝"
+    title: "&8&lILK OLUM"
+    subtitle: "&7Her son, yeni bir baslangictir &8✝"
+    sound: "ENTITY_VILLAGER_NO"
+    firework: false
+    icon: "SKELETON_SKULL"
+
+  # ----------------------------------------------------------
+  # ILK ELMAS
+  # ----------------------------------------------------------
+  first-diamond:
+    enabled: true
+    display: "&bParlak Kesif"
+    description: "Ilk elmasini buldun!"
+    broadcast: "&d&lMOMENT &8» &e{player} &7ilk &belmasini &7buldu! &b◆"
+    title: "&b&lELMAS!"
+    subtitle: "&7Parlak bir kesif &b◆"
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    firework: true
+    icon: "DIAMOND"
+
+  # ----------------------------------------------------------
+  # ILK NETHERITE
+  # ----------------------------------------------------------
+  first-netherite:
+    enabled: true
+    display: "&8Antik Gucler"
+    description: "Ilk netherite'ini elde ettin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &7ilk &8netherite&7'ini elde etti! &d✦"
+    title: "&8&lNETHERITE!"
+    subtitle: "&7Antik gucler seninle &d✦"
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
+    firework: true
+    icon: "NETHERITE_INGOT"
+
+  # ----------------------------------------------------------
+  # ESYA KILOMETRE TASLARI (hangi esyadan kac tane)
+  # ----------------------------------------------------------
+  item-milestone:
+    enabled: true
+    items:
+      DIAMOND: [1, 10, 64]
+      EMERALD: [64]
+      NETHERITE_INGOT: [1]
+      GOLDEN_APPLE: [1]
+      ELYTRA: [1]
+      DRAGON_EGG: [1]
+    display: "&6Koleksiyoncu &7({item} x{value})"
+    description: "{item} x{value} elde ettin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &6{item} x{value} &7elde etti! &d✦"
+    title: "&6&lKOLEKSIYONCU"
+    subtitle: "&6{item} x{value} &d✦"
+    sound: "ENTITY_ITEM_PICKUP"
+    firework: false
+    icon: "CHEST"
+
+  # ----------------------------------------------------------
+  # ADVANCEMENT TAMAMLAMA
+  # ----------------------------------------------------------
+  advancement:
+    enabled: true
+    # Sadece bu advancement'lari kutla (bos birakirsan hepsini kutlar)
+    only: []
+    display: "&2Ilerleme &7({value})"
+    description: "{value} basarimini tamamladin!"
+    broadcast: "&d&lMOMENT &8» &e{player} &2{value} &7basarimini tamamladi! &d✦"
+    title: "&2&lBASARIM!"
+    subtitle: "&2{value} &d✦"
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
+    firework: false
+    icon: "BOOK"
+
+  # ----------------------------------------------------------
+  # OZEL / KOMUTLA TETIKLENEN ANLAR
+  # /moments trigger <oyuncu> <id> ile tetiklenir
+  # ----------------------------------------------------------
+  custom:
+    enabled: true
+    definitions:
+      winner:
+        display: "&6Sampiyon"
+        description: "Yarismayi kazandin!"
+        broadcast: "&d&lMOMENT &8» &e{player} &6yarismayi kazandi! &d✦"
+        title: "&6&lSAMPIYON!"
+        subtitle: "&6Zafer senin &d✦"
+        sound: "UI_TOAST_CHALLENGE_COMPLETE"
+        firework: true
+        icon: "GOLD_BLOCK"
+      legend:
+        display: "&dEfsane"
+        description: "Sunucu efsanesi oldun!"
+        broadcast: "&d&lMOMENT &8» &e{player} &dSUNUCU EFSANESI &7oldu! &d✦"
+        title: "&d&lEFSANE!"
+        subtitle: "&dAdin tarihe yazildi &d✦"
+        sound: "ENTITY_ENDER_DRAGON_DEATH"
+        firework: true
+        icon: "DRAGON_HEAD"

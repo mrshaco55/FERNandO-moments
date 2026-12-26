@@ -1,0 +1,159 @@
+# ============================================================
+#   FernandO Moments - Mesajlar
+#   Tum mesajlarda renk kodlari (&) ve placeholder kullanabilirsin.
+#   Placeholder'lar: {player}, {value}, {moment}, {date}, {years}
+# ============================================================
+
+prefix: "&8[&dMoments&8] &7"
+
+general:
+  no-permission: "{prefix}&cBunun icin yetkin yok!"
+  player-only: "{prefix}&cBu komutu sadece oyuncular kullanabilir."
+  unknown-command: "{prefix}&cBilinmeyen komut. &7/moments help"
+  reloaded: "{prefix}&aYapilandirma yeniden yuklendi!"
+  target-not-found: "{prefix}&cOyuncu bulunamadi: &e{target}"
+  usage: "{prefix}&cKullanim: &e{usage}"
+
+timeline:
+  title: "&8&lZaman Cizelgen &7- &d{player}"
+  empty: "&7Henuz hic anin yok. Oynamaya basla!"
+  entry: "&d{moment} &8- &7{date}"
+  total: "&7Toplam &d{count} &7an biriktirdin."
+
+capsule:
+  created: "{prefix}&aZaman kapsulu olusturuldu! &e{date} &7tarihinde acilacak."
+  opened: "{prefix}&dZaman kapsulun acildi! Icindeki hatiralari al."
+  list-header: "{prefix}&dZaman Kapsullerin:"
+  list-entry: " &8- &e#{id} &7-> &a{date} &7({remaining} kaldi)"
+  none: "{prefix}&7Hic zaman kapsulun yok. &e/capsule create"
+  locked: "{prefix}&cBu kapsul henuz acilmadi. &e{remaining} &ckaldi."
+  already-opened: "{prefix}&cBu kapsul zaten acilmis."
+  too-many: "{prefix}&cEn fazla &e{max} &ckapsul sahibi olabilirsin."
+  invalid-time: "{prefix}&cGecersiz sure. Ornek: &e/capsule create 24h"
+  full: "{prefix}&cKapsulune en fazla &e{max} &cesya koyabilirsin."
+  usage-create: "{prefix}&cKullanim: &e/capsule create <sure> &7(orn: 24h, 7d)"
+
+anniversary:
+  broadcast: "&d&lYIL DONUMU &8» &e{player} &7adli oyuncunun &d{moment} &7anisinin &e{years}. &7yil donumu! &d✦"
+  personal: "{prefix}&dBugun, {years} yil once &e{moment} &7anini yasamistin! &d✦"
+  title: "&d&lMutlu Yillar!"
+  subtitle: "&7Sunucudaki &e{years}&7. yilin! &d✦"
+  daily-header: "&d&l✦ BUGUNUN YIL DONUMLERI ✦"
+  daily-entry: " &8- &e{player} &7-> &d{moment} &8(&e{years} yil&8)"
+  none-today: "&7Bugun yil donumu yok."
+
+leaderboard:
+  title: "&8&lEn Cok An &7- &dTop {size}"
+  entry: "&d#{rank} &e{player} &8- &7{count} an"
+  refreshing: "{prefix}&7Liderlik tablosu yenileniyor..."
+
+celebration:
+  # Moment kutlamalarinda kullanilan genel mesajlar
+  action-bar: "&d✦ {moment} ✦"
+  broadcast: "&d&lMOMENT &8» &e{player} &7-> &d{moment}"
+
+settings:
+  toggled-on: "{prefix}&d{setting} &aacti."
+  toggled-off: "{prefix}&d{setting} &ckapatti."
+  header: "{prefix}&dMoments Ayarlarin:"
+  entry: " &8- &e{setting} &8: {state}"
+
+gui:
+  back:
+    name: "&cGeri Don"
+  previous:
+    name: "&eOnceki Sayfa"
+  next:
+    name: "&eSonraki Sayfa"
+  main:
+    title: "&8&lMoments &7- &dAna Menu"
+    timeline:
+      name: "&d&lZaman Cizelgesi"
+      lore:
+        - "&7Yasadigin tum anlari gor."
+        - ""
+        - "&eTikla!"
+    capsule:
+      name: "&6&lZaman Kapsulleri"
+      lore:
+        - "&7Gelecege mesaj ve esya gonder."
+        - ""
+        - "&eTikla!"
+    leaderboard:
+      name: "&b&lLiderlik Tablosu"
+      lore:
+        - "&7En cok an biriktiren oyuncular."
+        - ""
+        - "&eTikla!"
+    settings:
+      name: "&a&lAyarlar"
+      lore:
+        - "&7Kutlama tercihlerini yonet."
+        - ""
+        - "&eTikla!"
+  timeline:
+    title: "&8&lZaman Cizelgesi &7({page}/{pages})"
+    empty: "&7Henuz hic anin yok."
+    info-name: "&d&lToplam An"
+    info-lore:
+      - "&7Toplam &e{count} &7an biriktirdin."
+  capsule:
+    title: "&8&lZaman Kapsullerin"
+    empty: "&7Hic kapsulun yok."
+    create-name: "&a&lYeni Kapsul Olustur"
+    create-lore:
+      - "&7/capsule create <sure> &7komutuyla"
+      - "&7yeni bir kapsul olustur."
+      - "&7Ornek: &e/capsule create 24h"
+    item-name: "&e&lKapsul &8#&7{id}"
+    item-lore:
+      - "&7Mesaj: &f{message}"
+      - "&7Acilis: &a{date}"
+      - "&7Kalan: &e{remaining}"
+      - "&7Esysa: &e{items}"
+      - ""
+      - "&aSag tik: &7ac/kabul et"
+      - "&cShift+tik: &7sil"
+    open-now: "&a&lSimdi Ac"
+    delete: "&c&lKapsulu Sil"
+  leaderboard:
+    title: "&8&lLiderlik Tablosu &7- &d{category}"
+    loading: "&7Hesaplaniyor..."
+    entry-name: "&d&l#{rank} &e{player}"
+    entry-lore:
+      - "&7Deger: &e{value}"
+    category-name: "&b&lKategori: &f{category}"
+    category-lore:
+      - "&7Kategoriyi degistirmek icin tikla."
+  settings:
+    title: "&8&lMoments Ayarlari"
+    celebrations:
+      name: "&d&lKutlamalar"
+      lore:
+        - "&7Title, action bar ve havai fisek."
+        - "&7Durum: {state}"
+        - ""
+        - "&eTikla: &7degistir"
+    sounds:
+      name: "&5&lSesler"
+      lore:
+        - "&7Kutlama sesleri."
+        - "&7Durum: {state}"
+        - ""
+        - "&eTikla: &7degistir"
+    broadcasts:
+      name: "&b&lDuyurular"
+      lore:
+        - "&7Sunucu geneli duyurular."
+        - "&7Durum: {state}"
+        - ""
+        - "&eTikla: &7degistir"
+    anniversaries:
+      name: "&6&lYil Donumu Bildirimleri"
+      lore:
+        - "&7Yil donumu hatirlatmalari."
+        - "&7Durum: {state}"
+        - ""
+        - "&eTikla: &7degistir"
+    on: "&aAcik"
+    off: "&cKapali"

@@ -1,0 +1,48 @@
+name: FernandOMoments
+version: '${project.version}'
+main: com.fernando.moments.FernandOMoments
+api-version: '1.21'
+prefix: FernandO Moments
+authors: [ 'FernandO' ]
+description: Sunucunun canli hafizasi. Anlari yakalar, kutlar ve asla unutturmaz.
+website: https://fernando.example
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  moments:
+    description: FernandO Moments ana komutu
+    usage: /moments
+    aliases: [ moment, anilar, an, hatira ]
+  timeline:
+    description: Kendi zaman cizelgeni acar
+    usage: /timeline
+    aliases: [ cizelge, jurnal ]
+  capsule:
+    description: Zaman kapsulu komutu
+    usage: /capsule
+    aliases: [ kapsul ]
+
+permissions:
+  moments.use:
+    description: Temel moments komutlarini kullanma
+    default: true
+  moments.timeline:
+    description: Kendi zaman cizelgesini gorme
+    default: true
+  moments.capsule:
+    description: Zaman kapsulu kullanma
+    default: true
+  moments.settings:
+    description: Kendi ayarlarini degistirme
+    default: true
+  moments.admin:
+    description: Yonetici komutlari
+    default: op
+  moments.notify:
+    description: Kutlama bildirimleri alma
+    default: true
+  moments.bypass:
+    description: Kutlamalardan muaf olma
+    default: false
